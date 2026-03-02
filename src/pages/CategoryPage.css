@@ -1,0 +1,180 @@
+/* Vintage / Retro Theme for 350CC */
+.theme-retro {
+  --bg-dark: #1a1612;
+  --text-main: #f4ecd8;
+  --text-muted: #d0c0a0;
+  --neon-red: #da8a20; /* Gold/Bronze */
+  --neon-red-glow: rgba(218, 138, 32, 0.4);
+  --electric-blue: #c04020; /* Burnt Orange */
+  --electric-blue-glow: rgba(192, 64, 32, 0.4);
+  --glass-bg: rgba(40, 30, 20, 0.7);
+  --glass-border: rgba(218, 165, 32, 0.2);
+}
+
+.theme-retro h1, .theme-retro h2, .theme-retro h3, .theme-retro .category-name {
+  font-family: 'Georgia', serif; /* Classic serif font for retro feel */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* Super Sports / Aggressive Theme for 1000CC */
+.theme-supersport {
+  --bg-dark: #070000; /* Deepest black with a hint of red */
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --neon-red: #ff003c; /* Hyper Aggressive Red */
+  --neon-red-glow: rgba(255, 0, 60, 0.6);
+  --electric-blue: #222222; /* Dark offset instead of blue */
+  --electric-blue-glow: rgba(255, 0, 0, 0.2);
+  --glass-bg: rgba(15, 0, 0, 0.8);
+  --glass-border: rgba(255, 0, 60, 0.3);
+}
+
+.theme-supersport h1, .theme-supersport h2, .theme-supersport h3, .theme-supersport .category-name {
+  font-family: 'Outfit', sans-serif;
+  font-style: italic; /* Sharp, fast looking layout */
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* Base Category Page Styles */
+.category-page {
+  padding-top: 120px;
+  padding-bottom: 80px;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  transition: background-color 0.5s ease;
+}
+
+.category-header {
+  margin-bottom: 4rem;
+}
+
+.model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.model-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.model-card:nth-child(even) {
+  direction: rtl; /* Reverse layout for alternating design */
+}
+
+.model-card:nth-child(even) > * {
+  direction: ltr; /* Fix text direction inside reversed grid */
+}
+
+.model-image-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.model-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.model-image-container:hover .model-image {
+  transform: scale(1.05);
+}
+
+.model-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.model-name {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.model-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.specs-table th, .specs-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--glass-border);
+  text-align: left;
+}
+
+.specs-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  width: 40%;
+}
+
+.specs-table td {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.model-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.model-price {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--neon-red);
+}
+
+.btn-enquire {
+  padding: 1rem 2.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid var(--neon-red);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.btn-enquire:hover {
+  background: var(--neon-red);
+  box-shadow: 0 0 20px var(--neon-red-glow);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 968px) {
+  .model-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .model-card:nth-child(even) {
+    direction: ltr; /* Disable reverse on mobile */
+  }
+}
